@@ -1,8 +1,6 @@
 <?php
-// index.php — Home / Landing Page
 session_start();
 
-// If already logged in, redirect to their dashboard
 if (isset($_SESSION['user_id'])) {
     $role = $_SESSION['role'];
     if ($role === 'admin')         header('Location: admin/dashboard.php');
@@ -13,7 +11,6 @@ if (isset($_SESSION['user_id'])) {
 
 require_once 'config/db.php';
 
-// Fetch some stats for display
 $res_jobs   = mysqli_query($conn, "SELECT COUNT(*) AS cnt FROM jobs WHERE deadline >= CURDATE()");
 $total_jobs = mysqli_fetch_assoc($res_jobs)['cnt'];
 
@@ -23,7 +20,6 @@ $total_emp  = mysqli_fetch_assoc($res_emp)['cnt'];
 $res_stu    = mysqli_query($conn, "SELECT COUNT(*) AS cnt FROM users WHERE role='student' AND status='active'");
 $total_stu  = mysqli_fetch_assoc($res_stu)['cnt'];
 
-// Featured jobs (latest 4 active)
 $featured = mysqli_query($conn,
     "SELECT j.id, j.title, j.type, j.location, j.deadline, u.name AS employer_name
      FROM jobs j JOIN users u ON j.employer_id = u.id
@@ -173,7 +169,7 @@ $featured = mysqli_query($conn,
 </div>
 </main>
 
-<footer style="margin-top:40px;">&copy; 2025 Student Job Portal — Web Engineering Project</footer>
+<footer style="margin-top:40px;">2025 Student Job Portal — Web Engineering Project</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/script.js"></script>
